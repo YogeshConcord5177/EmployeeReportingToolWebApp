@@ -1,0 +1,71 @@
+﻿@using EmployeeReportingToolWebApp.Models
+@model IEnumerable<Employee>
+@{
+    ViewData["Title"] = "Top Performers";
+}
+
+<div class="card shadow-sm mt-4">
+    <div class="card-body">
+
+        <h2 class="fw-bold">Top Performers</h2>
+
+        <p class="text-muted">
+            Employees with highest ratings.
+        </p>
+
+        <hr />
+        @if(Model == null){
+            <div class="alert alert-warning">
+                No employees found.
+            </div>
+        }
+        else if(Model.Any()){
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>Rank</th>
+                        <th>Employee ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Salary</th>
+                        <th>Rating</th>
+                        <th>Joining Date</th>
+
+                    </tr>
+                </thead>
+                @{
+                    int rank = 1;
+                }
+                <tbody>
+                    @foreach (var employee in Model)
+                    {
+                     <tr>
+                            <td>@rank</td>
+                            <td>@employee.EmployeeId</td>
+                            <td>@employee.Name</td>
+                            <td>@employee.Department</td>
+                            <td>@employee.Salary?.ToString("C")</td>
+                            <td>⭐ @employee.Rating</td>
+                            <td>@employee.JoiningDate?.ToString("dd-MMM-yyyy")</td>
+                     </tr>   
+                        rank++;
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+        <div class="alert alert-info">
+            Showing @Model.Count() Employees
+        </div>
+        }
+        else{
+            <div class="alert alert-warning">
+                No employees found.
+            </div>
+        }
+    </div>
+</div>

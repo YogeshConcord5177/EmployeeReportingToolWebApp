@@ -1,0 +1,96 @@
+﻿@using EmployeeReportingToolWebApp.Models
+@model IEnumerable<Employee>
+@{
+    ViewData["Title"] = "Filter By Department";
+}
+
+<div class="card shadow-sm mt-4">
+    <div class="card-body">
+
+        <h2 class="fw-bold">Filter By Department</h2>
+
+        <p class="text-muted">
+            List of all Employees Department wise in the organization.
+        </p>
+
+        <hr />
+        <form asp-action="SearchEmployeeByDept" method="get">
+            <div class="row mb-3 align-items-center">
+
+                <div class="col-md-4">
+                    <select class="form-select" name="searchText">
+                        <option value="">Departments</option>
+                        <option value="IT">IT</option>
+                        <option value="HR">HR</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Sales">Sales</option>
+                        <option value="Marketing">Marketing</option>
+                    </select>
+                </div>
+
+                <div class="col-md-auto">
+                    <button type="submit"
+                            class="btn btn-outline-primary">
+                        Search
+                    </button>
+                </div>
+
+            </div>
+        </form>
+        @if (Model == null)
+        {
+            <div class="alert alert-info">
+                Please Select Department
+            </div>
+        }
+        else if (Model != null && Model.Any())
+        {
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Contact Number</th>
+                            <th>Salary</th>
+                            <th>Rating</th>
+                            <th>Joining Date</th>
+                            <th>Department</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var employee in Model)
+                        {
+                            <tr>
+                                <td>@employee.EmployeeId</td>
+                                <td>@employee.Name</td>
+                                <td>@employee.Email</td>
+                                <td>@employee.ContactNumber</td>
+                                <td>@employee.Salary?.ToString("C")</td>
+                                <td>⭐ @employee.Rating</td>
+                                <td>@employee.JoiningDate?.ToString("dd-MMM-yyyy")</td>
+                                <td>@employee.Department</td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="alert alert-info">
+                Showing @Model.Count() employees
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+               No Employee Found
+            </div>
+        }
+    </div>
+</div>

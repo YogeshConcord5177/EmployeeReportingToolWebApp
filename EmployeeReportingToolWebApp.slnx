@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="EmployeeReportingToolWebApp.Tests/EmployeeReportingToolWebApp.Tests.csproj" Id="d007dfe6-252a-4c51-b1be-9d6b008af311" />
+  <Project Path="EmployeeReportingToolWebApp/EmployeeReportingToolWebApp.csproj" />
+</Solution>

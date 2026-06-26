@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Group By Department";
+}
+
+<div class="card shadow-sm mt-4">
+    <div class="card-body">
+
+        <h2 class="fw-bold">Employees Grouped by Department</h2>
+
+        <p class="text-muted">
+            View count of employees in each department.
+        </p>
+
+        <hr />
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>Department</th>
+                        <th>Total Employees</th>
+                        <th>Average Salary</th>
+                        <th>Average Rating</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var dept in ViewBag.DepartmentSummary)
+                    {
+                        <tr>
+                            <td>@dept.Department</td>
+                            <td>@dept.TotalEmployees</td>
+                            <td>@dept.AverageSalary</td>
+                            <td>@dept.AverageRating</td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="alert alert-warning">
+            Showing department-wise employee statistics.
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,132 @@
+﻿@model Employee
+
+@{
+    ViewData["Title"] = "Add Employee";
+}
+
+<div class="card mt-4">
+    <div class="card-header fw-bold">
+        Add New Employee
+    </div>
+
+    <div class="card-body">
+        @if(TempData["SuccessMessage"] != null)
+        {
+         <div class="alert alert-success alert-dimissible fade show">
+                @TempData["SuccessMessage"]
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+         </div>
+         
+        }
+        <form id="employeeForm" asp-action="AddEmployee" asp-controller="Home" method="post">
+
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <div class="row mb-4">
+
+                <div class="col-md-4">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" placeholder="Enter full name" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" placeholder="Enter email address" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="ContactNumber" class="form-label"></label>
+                    <input asp-for="ContactNumber" class="form-control" placeholder="Enter contact number" />
+                    <span asp-validation-for="ContactNumber" class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <div class="row mb-4">
+
+                <div class="col-md-4">
+                    <label asp-for="Salary" class="form-label"></label>
+                    <input asp-for="Salary" class="form-control" placeholder="Enter salary" />
+                    <span asp-validation-for="Salary" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="Rating" class="form-label"></label>
+                    <input asp-for="Rating"
+                           class="form-control"
+                           min="0"
+                           max="5"
+                           step="0.1"
+                           placeholder="Enter rating (0-5)" />
+                    <span asp-validation-for="Rating" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="JoiningDate" class="form-label"></label>
+                    <input asp-for="JoiningDate" type="date" class="form-control" />
+                    <span asp-validation-for="JoiningDate" class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <div class="row mb-4">
+
+                <div class="col-md-4">
+                    <label asp-for="Department" class="form-label"></label>
+
+                    <select asp-for="Department" class="form-select">
+                        <option value="">Select Department</option>
+                        <option value="IT">IT</option>
+                        <option value="HR">HR</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Sales">Sales</option>
+                        <option value="Marketing">Marketing</option>
+                    </select>
+
+                    <span asp-validation-for="Department" class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Save Employee
+            </button>
+
+            <button type="button" class="btn btn-outline-secondary ms-2" onclick="clearForm()">
+                Reset
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function clearForm() {
+            var form = document.getElementById('employeeForm');
+            if (!form) return;
+            // Reset form fields to their initial values
+            form.reset();
+
+            // Clear unobtrusive validation messages
+            form.querySelectorAll('[data-valmsg-for]').forEach(function (el) {
+                el.textContent = '';
+                el.classList.remove('field-validation-error');
+                el.classList.add('field-validation-valid');
+            });
+
+            // Remove input error classes
+            form.querySelectorAll('.input-validation-error').forEach(function (el) {
+                el.classList.remove('input-validation-error');
+            });
+        }
+    </script>
+}
